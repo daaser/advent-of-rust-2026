@@ -1,4 +1,5 @@
 mod day1;
+mod day2;
 
 use std::time::Instant;
 
@@ -31,5 +32,6 @@ macro_rules! day {
 fn main() {
     let start = Instant::now();
     day!(1);
+    day!(2);
     println!("all days took {:?}", start.elapsed());
 }

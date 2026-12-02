@@ -18,10 +18,10 @@ set -x
 if [[ "${PREVIOUS_DAY}" == 0 ]]; then
 
   sed -i "" "1s/^/mod day${DAY};\n\n/" ./src/main.rs
-  sed -i "" "s/let start = Instant::now();/let start = Instant::now();\n  day!(${DAY});/" ./src/main.rs
+  sed -i "" "s/let start = Instant::now();/let start = Instant::now();\n    day!(${DAY});/" ./src/main.rs
 else
   sed -i "" "s/mod day${PREVIOUS_DAY};/mod day${PREVIOUS_DAY};\nmod day${DAY};/" ./src/main.rs
-  sed -i "" "s/day!(${PREVIOUS_DAY});/day!(${PREVIOUS_DAY});\n  day!(${DAY});/" ./src/main.rs
+  sed -i "" "s/day!(${PREVIOUS_DAY});/day!(${PREVIOUS_DAY});\n    day!(${DAY});/" ./src/main.rs
 fi
 
 mkdir "${BASEPATH}"

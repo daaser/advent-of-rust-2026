@@ -27,16 +27,15 @@ const INPUT: &str = r#"57
 
 fn chunked_input() -> Vec<Vec<usize>> {
     let input = INPUT
-        .lines()
-        .filter(|line| !line.is_empty())
+        .split_ascii_whitespace()
         .map(str::parse::<usize>)
         .map(Result::unwrap)
-        .sorted()
+        .sorted_unstable()
         .collect_vec();
     input
-        .chunk_by(|a, b| a == b)
+        .chunk_by(usize::eq)
         .map(ToOwned::to_owned)
-        .sorted_by_key(|a| a.len())
+        .sorted_by_key(Vec::len)
         .collect_vec()
 }
 
