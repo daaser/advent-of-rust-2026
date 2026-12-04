@@ -1,5 +1,7 @@
 mod day1;
 mod day2;
+mod day3;
+mod day4;
 
 use std::time::Instant;
 
@@ -33,5 +35,7 @@ fn main() {
     let start = Instant::now();
     day!(1);
     day!(2);
+    day!(3);
+    day!(4);
     println!("all days took {:?}", start.elapsed());
 }

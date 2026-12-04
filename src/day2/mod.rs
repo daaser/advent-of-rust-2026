@@ -5,12 +5,12 @@ const INPUT: &str = include_str!("input.txt");
 #[cfg(debug_assertions)]
 const INPUT: &str = r#"roygbvroygbvroygbv"#;
 
-fn distance(input: &str) -> usize {
+fn distance<A: AsRef<str>>(input: A) -> usize {
     let mut idx = 0;
     let mut distance = 0;
     let space = ['r', 'o', 'y', 'g', 'b', 'v'];
     let space_len = space.len();
-    for c in input.trim().chars() {
+    for c in input.as_ref().chars() {
         let mut moved = 0;
         while space[(idx + 1) % space_len] != c {
             moved += 1;
@@ -32,8 +32,7 @@ pub fn part_two() -> usize {
             .trim()
             .chars()
             .sorted_unstable_by(|&a, &b| rank(b).cmp(&rank(a)))
-            .collect::<String>()
-            .as_ref(),
+            .collect::<String>(),
     )
 }
 
