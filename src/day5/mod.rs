@@ -47,13 +47,8 @@ fn eval(actions: &[Action], limit: bool) -> i64 {
     for action in actions {
         let rewindable = val;
         val = match action {
-            Action::Append(x) => {
-                if val == 0 {
-                    *x
-                } else {
-                    format!("{val}{x}").parse().unwrap()
-                }
-            }
+            Action::Append(x) if val == 0 => *x,
+            Action::Append(x) => format!("{val}{x}").parse().unwrap(),
             Action::Multiply(x) => val * *x,
             Action::Divide(x) => val / *x,
             Action::Replace(x, y) => val.to_string().replace(*x, &y.to_string()).parse().unwrap(),
